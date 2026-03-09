@@ -1,0 +1,166 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ─── Base Reset & Fonts ─────────────────────────────────────────── */
+@layer base {
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  html, body, #root {
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    background-color: #000000;
+    font-family: 'JetBrains Mono', 'Fira Code', 'Cascadia Code', monospace;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  /* Custom scrollbars */
+  ::-webkit-scrollbar {
+    width: 3px;
+    height: 3px;
+  }
+  ::-webkit-scrollbar-track {
+    background: #0A0A0A;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: #FF007A44;
+    border-radius: 2px;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: #FF007A88;
+  }
+
+  /* Selection */
+  ::selection {
+    background: #FF007A33;
+    color: #FF007A;
+  }
+}
+
+/* ─── Component Utilities ────────────────────────────────────────── */
+@layer components {
+  /* Neon text glow classes */
+  .text-glow-pink {
+    text-shadow: 0 0 6px #FF007A, 0 0 12px #FF007A55;
+  }
+
+  .text-glow-green {
+    text-shadow: 0 0 6px #39FF14, 0 0 12px #39FF1455;
+  }
+
+  /* Panel border glow */
+  .panel-glow-pink {
+    box-shadow: 0 0 8px #FF007A22, inset 0 0 20px #FF007A08;
+  }
+
+  .panel-glow-green {
+    box-shadow: 0 0 8px #39FF1422, inset 0 0 20px #39FF1408;
+  }
+
+  /* Terminal cursor blink */
+  .cursor-blink::after {
+    content: '█';
+    animation: blink 1s step-end infinite;
+    color: #39FF14;
+    margin-left: 1px;
+  }
+
+  /* Scanline overlay (pseudo-CRT effect) */
+  .scanlines::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: repeating-linear-gradient(
+      0deg,
+      transparent,
+      transparent 2px,
+      rgba(0, 0, 0, 0.03) 2px,
+      rgba(0, 0, 0, 0.03) 3px
+    );
+    pointer-events: none;
+    z-index: 1;
+  }
+
+  /* Grid divider line with neon glow */
+  .grid-divider-v {
+    background: linear-gradient(
+      to bottom,
+      transparent 0%,
+      #FF007A44 15%,
+      #FF007A66 50%,
+      #FF007A44 85%,
+      transparent 100%
+    );
+  }
+
+  .grid-divider-h {
+    background: linear-gradient(
+      to right,
+      transparent 0%,
+      #FF007A44 15%,
+      #FF007A66 50%,
+      #FF007A44 85%,
+      transparent 100%
+    );
+  }
+}
+
+/* ─── Animations ──────────────────────────────────────────────────── */
+@layer utilities {
+  @keyframes blink {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0; }
+  }
+
+  @keyframes pulse-neon {
+    0%, 100% {
+      opacity: 1;
+      box-shadow: 0 0 4px currentColor, 0 0 8px currentColor;
+    }
+    50% {
+      opacity: 0.7;
+      box-shadow: 0 0 12px currentColor, 0 0 24px currentColor;
+    }
+  }
+
+  @keyframes data-stream-in {
+    from {
+      opacity: 0;
+      transform: translateY(-3px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  @keyframes scan-sweep {
+    0% { transform: translateY(-100%); opacity: 0.6; }
+    100% { transform: translateY(100vh); opacity: 0; }
+  }
+
+  .animate-data-stream {
+    animation: data-stream-in 0.2s ease-out forwards;
+  }
+
+  .animate-neon-pulse {
+    animation: pulse-neon 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+  }
+
+  /* Tabular numbers for terminal */
+  .tabular-nums {
+    font-variant-numeric: tabular-nums;
+    font-feature-settings: "tnum";
+  }
+
+  /* Letter spacing for agent IDs */
+  .tracking-agent {
+    letter-spacing: 0.2em;
+  }
+}

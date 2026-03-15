@@ -1,53 +1,85 @@
-# AXIOM — Multi-Agent Sports Betting AI
+# AI Software Development Team
 
-## Project Structure
-```
-agents/
-  leader/     ← Orchestrator (coordinates all agents)
-  nerve/      ← Tennis & Basketball analysis
-  phantom/    ← Hockey & Soccer analysis
-  frost/      ← EV calculations & Kelly criterion
-  stage/      ← P&L tracking & terminal dashboard
-dashboard/    ← Shared state output
-logs/         ← Shared log feed (axiom.log)
-```
+A multi-agent Claude Code setup where a team of AI developers with specific
+roles collaborate to build any software project you describe.
 
-## Launching the Multi-Agent System
+## The Team
+
+| Agent     | Role                  | Responsibility                                    |
+|-----------|-----------------------|---------------------------------------------------|
+| **LEAD**  | Project Lead          | Reads your idea, plans the project, assigns tasks |
+| **FRONT** | Frontend Developer    | Builds UI, components, pages (React / HTML / CSS) |
+| **BACK**  | Backend Developer     | Builds APIs, business logic, auth (FastAPI / Node)|
+| **DATA**  | Database Engineer     | Designs schema, migrations, ORM models            |
+| **OPS**   | DevOps Engineer       | Docker, Makefile, CI/CD, README, env setup        |
+| **QA**    | QA Engineer           | Writes tests, finds bugs, validates functionality  |
+
+## How to Start a Project
+
+### 1. Write your idea
 ```bash
-chmod +x launch_agents.sh
-./launch_agents.sh          # start all agents in tmux
-./launch_agents.sh --kill   # stop everything
-./launch_agents.sh --attach # re-attach if detached
+# Edit this file with your project description
+nano team/inbox.md
 ```
 
-## How It Works
+### 2. Launch the team
+```bash
+chmod +x launch_team.sh
+./launch_team.sh
+```
 
-### The Leader-Worker Pattern
-1. `launch_agents.sh` opens a **tmux session** with 6 panes
-2. Each pane runs a separate `claude` CLI instance with `--dangerously-skip-permissions`
-3. The **LEADER** agent orchestrates the workers by writing to `agents/<name>/task.json`
-4. Workers read their tasks, process them, and write results to `agents/<name>/output.json`
-5. **FROST** reads from NERVE + PHANTOM outputs to calculate EV
-6. **STAGE** reads from FROST to render the live P&L dashboard
+### 3. Watch it work
+- LEAD reads your idea → writes `team/plan.md` → assigns tasks to each agent
+- Each agent works in their own terminal pane simultaneously
+- Code is written directly into your project folder
 
-### Shared State (File-Based Communication)
-| File                         | Written By | Read By             |
-|------------------------------|------------|---------------------|
-| `agents/<name>/task.json`    | LEADER     | Each agent          |
-| `agents/<name>/output.json`  | Each agent | LEADER, FROST, STAGE|
-| `agents/frost/output.json`   | FROST      | STAGE, LEADER       |
-| `dashboard/state.json`       | STAGE      | Dashboard UI        |
-| `logs/axiom.log`             | All agents | LOG FEED pane       |
+## File Structure
 
-## Agent Roles
-| Agent   | Sport Focus          | Output                  |
-|---------|----------------------|-------------------------|
-| NERVE   | Tennis, Basketball   | Live betting signals    |
-| PHANTOM | Hockey, Soccer       | Live betting signals    |
-| FROST   | All sports           | EV-ranked opportunities |
-| STAGE   | All sports           | P&L dashboard render    |
+```
+team/
+  inbox.md          ← YOU write your project idea here
+  plan.md           ← LEAD writes the project plan here
+  tasks/
+    FRONT.md        ← LEAD assigns frontend tasks here
+    BACK.md         ← LEAD assigns backend tasks here
+    DATA.md         ← LEAD assigns database tasks here
+    OPS.md          ← LEAD assigns devops tasks here
+    QA.md           ← LEAD assigns QA tasks here
+  status/
+    FRONT.md        ← FRONT reports progress here
+    BACK.md         ← BACK reports progress here
+    DATA.md         ← DATA reports progress here
+    OPS.md          ← OPS reports progress here
+    QA.md           ← QA reports progress here
+  logs/
+    team.log        ← All agents log activity here
+  LEAD/CLAUDE.md    ← LEAD agent role definition
+  FRONT/CLAUDE.md   ← FRONT agent role definition
+  BACK/CLAUDE.md    ← BACK agent role definition
+  DATA/CLAUDE.md    ← DATA agent role definition
+  OPS/CLAUDE.md     ← OPS agent role definition
+  QA/CLAUDE.md      ← QA agent role definition
+```
+
+## Commands
+
+```bash
+./launch_team.sh           # start the team
+./launch_team.sh --kill    # stop everything
+./launch_team.sh --attach  # re-attach after detaching
+```
+
+## tmux Shortcuts (once inside)
+
+| Keys              | Action                        |
+|-------------------|-------------------------------|
+| `Ctrl+B` + arrows | Move between panes            |
+| `Ctrl+B` + `D`    | Detach (team keeps running)   |
+| `Ctrl+B` + `Z`    | Zoom into / out of one pane   |
+| `Ctrl+B` + `[`    | Scroll mode (q to exit)       |
 
 ## Requirements
-- `tmux` — terminal multiplexer (`sudo apt install tmux` or `brew install tmux`)
-- `claude` — Claude Code CLI (`npm install -g @anthropic-ai/claude-code`)
-- `ANTHROPIC_API_KEY` set in your environment
+
+- **tmux** — `sudo apt install tmux` or `brew install tmux`
+- **Claude Code CLI** — `npm install -g @anthropic-ai/claude-code`
+- **API key** — `export ANTHROPIC_API_KEY=sk-ant-...`
